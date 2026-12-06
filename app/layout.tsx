@@ -4,6 +4,7 @@ import { SpeedInsights } from '@vercel/speed-insights/next'
 import { Analytics } from '@vercel/analytics/next'
 import ThemeProvider from '../components/ThemeProvider'
 import { LanguageProvider } from '../components/LanguageProvider'
+import MotionProvider from '../components/MotionProvider'
 import { SITE_URL } from '../lib/site'
 import './globals.css'
 
@@ -42,7 +43,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <html lang="es" suppressHydrationWarning className={`${archivo.variable} ${mono.variable}`}>
             <body className="font-sans">
                 <ThemeProvider>
-                    <LanguageProvider>{children}</LanguageProvider>
+                    <LanguageProvider>
+                        <MotionProvider>{children}</MotionProvider>
+                    </LanguageProvider>
                 </ThemeProvider>
                 <SpeedInsights />
                 <Analytics />
