@@ -9,11 +9,26 @@ interface FeaturedText {
     highlights: string[]
 }
 
+export interface TimelineItem {
+    period: string
+    title: string
+    place: string
+    description: string
+}
+
+const MARQUEE = [
+    ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Express', 'Prisma', 'SQLite', 'Firebase', 'Electron'],
+    ['Python', 'PyTorch', 'Ollama', 'Gemini API', 'Django', 'Docker', 'Kotlin', 'Jetpack Compose', 'Rust', 'Git'],
+]
+
 export interface Dict {
     meta: { switchTo: string; theme: string; menu: string; skip: string }
-    nav: { projects: string; experience: string; about: string; contact: string; cv: string }
+    nav: { projects: string; experience: string; education: string; about: string; contact: string; cv: string }
     hero: {
+        name: string
         title: string[]
+        roles: string[]
+        stats: { value: number | string; suffix?: string; label: string }[]
         intro: string
         primary: string
         secondary: string
@@ -43,13 +58,12 @@ export interface Dict {
             assistant: { question: string; answer: string }
         }
     }
-    experience: {
-        title: string
-        items: { period: string; role: string; place: string; description: string }[]
-    }
+    experience: { title: string; items: TimelineItem[] }
+    education: { title: string; items: TimelineItem[] }
     about: {
         title: string
         bio: string[]
+        marquee: string[][]
         toolsTitle: string
         tools: { group: string; items: string[] }[]
     }
@@ -73,14 +87,22 @@ const es: Dict = {
     nav: {
         projects: 'Proyectos',
         experience: 'Experiencia',
+        education: 'Formación',
         about: 'Sobre mí',
         contact: 'Contacto',
         cv: 'Descargar CV',
     },
     hero: {
+        name: 'Cristhian Campos',
         title: ['Hago software', 'que los negocios', 'usan todos', 'los días.'],
+        roles: ['Desarrollador full stack', 'Ingeniero de sistemas', 'Python e IA', 'Apps móviles con Kotlin'],
+        stats: [
+            { value: '{count}', label: 'proyectos publicados' },
+            { value: 3, suffix: '+', label: 'años construyendo software' },
+            { value: 'B2', label: 'nivel de inglés' },
+        ],
         intro:
-            'Soy Cristian, ingeniero de sistemas en Colombia. Construyo sistemas POS, portales administrativos, apps móviles y herramientas con IA para negocios reales: parqueaderos, lavaderos y estaciones de servicio.',
+            'Ingeniero de sistemas en Girardot, Colombia. Construyo sistemas POS, portales administrativos, apps móviles y herramientas con IA para negocios reales: parqueaderos, lavaderos y estaciones de servicio.',
         primary: 'Ver proyectos',
         secondary: 'Escríbeme',
         ticket: {
@@ -90,8 +112,8 @@ const es: Dict = {
             rows: [
                 ['Proyectos', '{count}'],
                 ['Lenguajes', 'TS, Python, Kotlin, Rust'],
-                ['Base', 'Colombia, UTC−5'],
-                ['Experiencia', 'Desde 2023'],
+                ['Base', 'Girardot, Colombia'],
+                ['Inglés', 'B2'],
             ],
             statusLabel: 'Estado',
             status: 'Disponible',
@@ -154,24 +176,47 @@ const es: Dict = {
         items: [
             {
                 period: '2024 — hoy',
-                role: 'Desarrollador full stack',
-                place: 'Proyectos propios y por encargo',
+                title: 'Desarrollador full stack',
+                place: 'Freelance y proyectos propios',
                 description:
                     'POS, portales administrativos y apps móviles para parqueaderos, lavaderos y estaciones de servicio, desde el levantamiento de requisitos hasta la instalación.',
             },
             {
                 period: '2024 — 2025',
-                role: 'Ingeniero de sistemas',
+                title: 'Ingeniero de sistemas',
                 place: 'Wilson Cars & Wash',
                 description:
                     'Diseñé y construí el POS del negocio: ingreso y salida de vehículos, cierres de caja, tickets térmicos, reportes en tiempo real y app de escritorio con Electron.',
             },
             {
                 period: '2023 — 2024',
-                role: 'Desarrollador Python',
+                title: 'Desarrollador Python y científico de datos',
                 place: 'Proyectos de investigación',
                 description:
                     'Modelos de predicción para la tasa USD/COP y tasas financieras con PyTorch, empaquetados con Docker para entrenar y desplegar.',
+            },
+        ],
+    },
+    education: {
+        title: 'Formación',
+        items: [
+            {
+                period: '2021 — 2026',
+                title: 'Ingeniería de Sistemas',
+                place: 'Universidad Piloto de Colombia, Seccional Alto del Magdalena (Girardot)',
+                description: 'Programación orientada a objetos, bases de datos, desarrollo web, análisis de datos e inteligencia artificial.',
+            },
+            {
+                period: '2025',
+                title: 'Inteligencia Artificial, Explorador G50-1P',
+                place: 'Tech Talento (Girardot)',
+                description: 'Fundamentos de IA y aprendizaje automático aplicados a casos reales.',
+            },
+            {
+                period: '2021 — 2022',
+                title: 'Inglés B2',
+                place: 'Oxford Centre (Ibagué)',
+                description: 'Nivel intermedio alto: leo documentación técnica y me comunico en inglés.',
             },
         ],
     },
@@ -181,6 +226,7 @@ const es: Dict = {
             'Me gusta el software que alguien abre al empezar su jornada y usa hasta cerrar caja. Por eso la mayoría de mis proyectos nacen en negocios reales: parqueaderos, lavaderos y estaciones de servicio con procesos que se podían automatizar.',
             'Trabajo de punta a punta: hablo con quien va a usar el sistema, diseño la interfaz, escribo el backend y lo dejo instalado. Últimamente exploro IA local y apps nativas en Kotlin y Rust.',
         ],
+        marquee: MARQUEE,
         toolsTitle: 'Con qué trabajo',
         tools: [
             { group: 'Web', items: ['TypeScript', 'React', 'Next.js', 'Tailwind CSS'] },
@@ -209,14 +255,22 @@ const en: Dict = {
     nav: {
         projects: 'Projects',
         experience: 'Experience',
+        education: 'Education',
         about: 'About',
         contact: 'Contact',
         cv: 'Download CV',
     },
     hero: {
+        name: 'Cristhian Campos',
         title: ['I build software', 'that businesses', 'use every day.'],
+        roles: ['Full stack developer', 'Systems engineer', 'Python and AI', 'Mobile apps with Kotlin'],
+        stats: [
+            { value: '{count}', label: 'published projects' },
+            { value: 3, suffix: '+', label: 'years building software' },
+            { value: 'B2', label: 'English level' },
+        ],
         intro:
-            "I'm Cristian, a systems engineer in Colombia. I build POS systems, admin portals, mobile apps and AI tools for real businesses: parking lots, car washes and gas stations.",
+            "Systems engineer in Girardot, Colombia. I build POS systems, admin portals, mobile apps and AI tools for real businesses: parking lots, car washes and gas stations.",
         primary: 'See projects',
         secondary: 'Email me',
         ticket: {
@@ -226,8 +280,8 @@ const en: Dict = {
             rows: [
                 ['Projects', '{count}'],
                 ['Languages', 'TS, Python, Kotlin, Rust'],
-                ['Based in', 'Colombia, UTC−5'],
-                ['Experience', 'Since 2023'],
+                ['Based in', 'Girardot, Colombia'],
+                ['English', 'B2'],
             ],
             statusLabel: 'Status',
             status: 'Available',
@@ -291,24 +345,47 @@ const en: Dict = {
         items: [
             {
                 period: '2024 — now',
-                role: 'Full stack developer',
-                place: 'Own and client projects',
+                title: 'Full stack developer',
+                place: 'Freelance and own projects',
                 description:
                     'POS systems, admin portals and mobile apps for parking lots, car washes and gas stations, from gathering requirements to installing on site.',
             },
             {
                 period: '2024 — 2025',
-                role: 'Systems engineer',
+                title: 'Systems engineer',
                 place: 'Wilson Cars & Wash',
                 description:
                     "Designed and built the business's POS: vehicle check-in and check-out, till closings, thermal tickets, live reports and an Electron desktop app.",
             },
             {
                 period: '2023 — 2024',
-                role: 'Python developer',
+                title: 'Python developer and data scientist',
                 place: 'Research projects',
                 description:
                     'Forecasting models for the USD/COP exchange rate and financial rates with PyTorch, packaged with Docker for training and deployment.',
+            },
+        ],
+    },
+    education: {
+        title: 'Education',
+        items: [
+            {
+                period: '2021 — 2026',
+                title: 'Systems Engineering',
+                place: 'Universidad Piloto de Colombia, Alto del Magdalena campus (Girardot)',
+                description: 'Object-oriented programming, databases, web development, data analysis and artificial intelligence.',
+            },
+            {
+                period: '2025',
+                title: 'Artificial Intelligence, Explorer G50-1P',
+                place: 'Tech Talento (Girardot)',
+                description: 'AI and machine learning fundamentals applied to real cases.',
+            },
+            {
+                period: '2021 — 2022',
+                title: 'English B2',
+                place: 'Oxford Centre (Ibagué)',
+                description: 'Upper intermediate: I read technical documentation and communicate in English.',
             },
         ],
     },
@@ -318,6 +395,7 @@ const en: Dict = {
             'I like software that someone opens at the start of their shift and uses until the till is closed. That is why most of my projects come from real businesses: parking lots, car washes and gas stations with processes that could be automated.',
             'I work end to end: I talk to the people who will use the system, design the interface, write the backend and install it. Lately I have been exploring local AI and native apps in Kotlin and Rust.',
         ],
+        marquee: MARQUEE,
         toolsTitle: 'What I work with',
         tools: [
             { group: 'Web', items: ['TypeScript', 'React', 'Next.js', 'Tailwind CSS'] },

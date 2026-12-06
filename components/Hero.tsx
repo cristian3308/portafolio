@@ -101,7 +101,7 @@ export default function Hero() {
                 </p>
 
                 <div className="appear mt-10 flex flex-wrap gap-3" style={{ '--d': '550ms' } as React.CSSProperties}>
-                    <a href="#proyectos" className="btn-lane">
+                    <a href="#proyectos" className="btn-brand">
                         {t.hero.primary}
                     </a>
                     <a href={`mailto:${links.email}`} className="btn-ghost">

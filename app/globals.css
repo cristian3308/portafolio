@@ -3,80 +3,103 @@
 @tailwind utilities;
 
 /*
- * Palette
- *   concreto  #E6E7E3  light background
- *   asfalto   #1B1D21  dark background
+ * Palette (dark first, the site's original look)
+ *   noche     #0A0A0F  dark background
+ *   vidrio    #18181F  dark surfaces
+ *   índigo    #6366F1  brand
+ *   violeta   #A855F7  brand, second stop of every gradient
  *   papel     #FBFBF7  thermal paper (same in both themes: it is an object)
- *   tinta     #15171A  text
- *   vía       #F2C230  parking-lane yellow, the only accent; used as fill, never as text on light
+ *   vía       #F2C230  parking-lane yellow, only on the ticket
  */
 @layer base {
     :root {
-        --bg: 230 231 227;
-        --surface: 244 244 240;
-        --ink: 21 23 26;
-        --muted: 84 88 95;
-        --line: 190 192 187;
-        --lane: 242 194 48;
-        --slot: 42 45 51;
+        --bg: 247 247 251;
+        --surface: 255 255 255;
+        --ink: 15 16 32;
+        --muted: 82 86 104;
+        --line: 222 223 233;
+        --slot: 30 30 40;
+        --brand: 99 102 241;
+        --brand2: 168 85 247;
         --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
         color-scheme: light;
     }
 
     .dark {
-        --bg: 27 29 33;
-        --surface: 35 38 43;
-        --ink: 236 237 233;
-        --muted: 163 167 174;
-        --line: 60 64 72;
-        --slot: 12 13 15;
+        --bg: 10 10 15;
+        --surface: 24 24 31;
+        --ink: 240 240 245;
+        --muted: 156 160 178;
+        --line: 42 42 54;
+        --slot: 0 0 0;
         color-scheme: dark;
     }
 
     html {
-        scroll-behavior: smooth;
         scroll-padding-top: 5rem;
         -webkit-text-size-adjust: 100%;
     }
 
+    @media (prefers-reduced-motion: no-preference) {
+        html {
+            scroll-behavior: smooth;
+        }
+    }
+
     body {
         @apply bg-bg text-ink antialiased;
-        font-variation-settings: 'wdth' 100;
         overflow-x: clip;
     }
 
     ::selection {
-        background: rgb(var(--lane));
-        color: #15171a;
+        background: rgb(var(--brand) / 0.35);
     }
 
     :focus-visible {
-        outline: 2px solid rgb(var(--ink));
+        outline: 2px solid rgb(var(--brand));
         outline-offset: 3px;
-        border-radius: 4px;
+        border-radius: 6px;
     }
 
-    @media (prefers-reduced-motion: reduce) {
-        html {
-            scroll-behavior: auto;
+    /* The custom cursor replaces the system one only on precise pointers */
+    @media (hover: hover) and (pointer: fine) {
+        html.has-cursor,
+        html.has-cursor * {
+            cursor: none !important;
         }
     }
 }
 
 @layer components {
-    /* Headline type: Archivo pushed wide and heavy, like road signage */
     .display {
-        font-variation-settings: 'wdth' 118;
+        font-variation-settings: 'wdth' 115;
         font-weight: 800;
         letter-spacing: -0.035em;
-        line-height: 0.92;
+        line-height: 0.95;
     }
 
     .heading {
-        font-variation-settings: 'wdth' 112;
+        font-variation-settings: 'wdth' 110;
         font-weight: 750;
-        letter-spacing: -0.025em;
-        line-height: 1;
+        letter-spacing: -0.02em;
+        line-height: 1.05;
+    }
+
+    .glass {
+        @apply border border-line/70 bg-surface/60 backdrop-blur-xl;
+    }
+
+    .gradient-text {
+        background-image: linear-gradient(100deg, rgb(var(--brand)), rgb(var(--brand2)), #ec4899, rgb(var(--brand)));
+        background-size: 300% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: gradient-pan 8s linear infinite;
+    }
+
+    .gradient-bar {
+        background-image: linear-gradient(90deg, rgb(var(--brand)), rgb(var(--brand2)));
     }
 
     .link {
@@ -89,15 +112,15 @@
 
     @media (hover: hover) and (pointer: fine) {
         .link:hover {
-            text-decoration-color: rgb(var(--ink));
+            text-decoration-color: rgb(var(--brand));
         }
     }
 
     .btn {
-        @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold;
+        @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-6 py-3 text-sm font-semibold;
         transition:
             transform 140ms var(--ease-out),
-            background-color 150ms ease,
+            box-shadow 200ms ease,
             border-color 150ms ease;
     }
 
@@ -105,28 +128,23 @@
         transform: scale(0.97);
     }
 
-    .btn-lane {
-        @apply btn bg-lane text-[#15171A];
+    .btn-brand {
+        @apply btn text-white shadow-lg shadow-brand/30;
+        background-image: linear-gradient(100deg, rgb(var(--brand)), rgb(var(--brand2)));
     }
 
     .btn-ghost {
-        @apply btn border border-line text-ink;
+        @apply btn glass text-ink;
     }
 
     @media (hover: hover) and (pointer: fine) {
-        .btn-lane:hover {
-            background-color: #ffd24a;
+        .btn-brand:hover {
+            box-shadow: 0 14px 40px -10px rgb(var(--brand) / 0.6);
         }
 
         .btn-ghost:hover {
-            border-color: rgb(var(--ink));
+            border-color: rgb(var(--brand) / 0.6);
         }
-    }
-
-    /* Dashed parking-lane line used between sections */
-    .lane-line {
-        height: 6px;
-        background: repeating-linear-gradient(90deg, rgb(var(--lane)) 0 56px, transparent 56px 88px);
     }
 
     /* Scalloped tear-off edge at the bottom of a thermal ticket */
@@ -135,41 +153,26 @@
         background: radial-gradient(circle at 7px 10px, transparent 6px, #fbfbf7 6.5px) repeat-x;
         background-size: 14px 10px;
     }
+
+    .dot-grid {
+        background-image: radial-gradient(circle, rgb(var(--brand) / 0.12) 1px, transparent 1px);
+        background-size: 28px 28px;
+        mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+    }
 }
 
 /* ---------------------------------------------------------------------------
- * Motion
- * One orchestrated moment on load (headline + ticket printing),
- * one scroll-driven detail (lane lines paint in), everything else is feedback.
+ * Constant / predetermined motion lives in CSS so it stays on the compositor.
+ * Pointer- and scroll-driven motion lives in components/motion (Motion).
  * ------------------------------------------------------------------------- */
 
-/* Headline lines rise out of their own line box */
-@keyframes rise {
-    from {
-        transform: translateY(105%);
+@keyframes gradient-pan {
+    to {
+        background-position: 300% 0;
     }
 }
 
-.rise {
-    display: block;
-    animation: rise 700ms var(--ease-out) both;
-    animation-delay: calc(var(--i, 0) * 80ms + 100ms);
-}
-
-/* Fade for supporting copy, after the headline */
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(8px);
-    }
-}
-
-.appear {
-    animation: appear 500ms var(--ease-out) both;
-    animation-delay: var(--d, 0ms);
-}
-
-/* Thermal printer: the ticket advances in steps, like a print head feeding paper */
+/* Thermal printer: paper advances in steps, like a print head feeding it */
 @keyframes print {
     from {
         transform: translateY(-100%);
@@ -177,44 +180,86 @@
 }
 
 .printing {
-    animation: print 1600ms steps(18, end) 500ms both;
+    animation: print 1600ms steps(18, end) 600ms both;
 }
 
-/* On narrow screens the ticket sits below the fold: hold the print until it is seen */
-@media (max-width: 1023px) {
-    .ticket:not([data-inview]) .printing {
+.ticket:not([data-inview]) .printing {
+    animation-play-state: paused;
+}
+
+/* Slow drifting light blobs */
+@keyframes drift {
+    33% {
+        transform: translate3d(4%, -6%, 0) scale(1.08);
+    }
+    66% {
+        transform: translate3d(-5%, 4%, 0) scale(0.95);
+    }
+}
+
+.orb {
+    animation: drift var(--dur, 22s) ease-in-out infinite;
+    will-change: transform;
+}
+
+/* Infinite tech marquee: the track holds the list twice and slides by half */
+@keyframes marquee {
+    to {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+.marquee-track {
+    animation: marquee var(--dur, 40s) linear infinite;
+}
+
+.marquee-track[data-reverse] {
+    animation-direction: reverse;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .marquee:hover .marquee-track {
         animation-play-state: paused;
     }
+}
 
-    .ticket .printing {
-        animation-delay: 150ms;
+/* Typing dots in the assistant preview */
+@keyframes blink-dot {
+    50% {
+        opacity: 0.2;
     }
 }
 
-/* Lane lines are painted from left to right as they scroll into view */
-@keyframes paint {
-    from {
-        clip-path: inset(0 100% 0 0);
+.typing-dot {
+    animation: blink-dot 1s ease-in-out infinite;
+}
+
+@keyframes caret {
+    50% {
+        opacity: 0;
     }
 }
 
-@supports (animation-timeline: view()) {
-    .lane-line {
-        animation: paint linear both;
-        animation-timeline: view();
-        animation-range: entry 10% cover 35%;
-    }
+.caret {
+    animation: caret 1s steps(1) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .rise,
-    .printing,
-    .appear {
+    .gradient-text,
+    .orb,
+    .marquee-track,
+    .typing-dot,
+    .caret {
+        animation: none;
+    }
+
+    .printing {
         animation: fade 300ms ease both;
     }
 
-    .lane-line {
-        animation: none;
+    .marquee-track {
+        flex-wrap: wrap;
+        width: auto !important;
     }
 }
 

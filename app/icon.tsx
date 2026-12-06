@@ -13,9 +13,9 @@ export default function Icon() {
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    background: '#F2C230',
+                    background: 'linear-gradient(135deg, #6366F1, #A855F7)',
                     borderRadius: 14,
-                    color: '#15171A',
+                    color: '#FFFFFF',
                     fontSize: 46,
                     fontWeight: 800,
                 }}

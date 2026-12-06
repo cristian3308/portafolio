@@ -76,5 +76,5 @@ export const PROJECT_COUNT = featuredProjects.length + moreProjects.length
 export const links = {
     github: GH,
     linkedin: 'https://linkedin.com/in/cristian3308',
-    email: 'cristian3308dev@gmail.com',
+    email: 'cristhiancampos187@gmail.com',
 }

@@ -86,7 +86,7 @@ export default function Header({ hasCv }: { hasCv: boolean }) {
                     <span className="mx-2 h-5 w-px bg-line" />
                     {controls}
                     {hasCv && (
-                        <a href="/cv.pdf" download className="btn-lane ml-2 !py-2">
+                        <a href="/cv.pdf" download className="btn-brand ml-2 !py-2">
                             <Download className="h-4 w-4" />
                             {t.nav.cv}
                         </a>
@@ -127,7 +127,7 @@ export default function Header({ hasCv }: { hasCv: boolean }) {
                     </a>
                 ))}
                 {hasCv && (
-                    <a href="/cv.pdf" download className="btn-lane mt-6 w-full">
+                    <a href="/cv.pdf" download className="btn-brand mt-6 w-full">
                         <Download className="h-4 w-4" />
                         {t.nav.cv}
                     </a>

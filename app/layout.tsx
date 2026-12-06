@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Archivo, Martian_Mono } from 'next/font/google'
+import { Archivo, JetBrains_Mono } from 'next/font/google'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { Analytics } from '@vercel/analytics/next'
 import ThemeProvider from '../components/ThemeProvider'
@@ -8,22 +8,22 @@ import { SITE_URL } from '../lib/site'
 import './globals.css'
 
 const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-archivo', display: 'swap' })
-const martian = Martian_Mono({ subsets: ['latin'], variable: '--font-martian', display: 'swap' })
+const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap' })
 
 const description =
-    'Ingeniero de sistemas en Colombia. Construyo sistemas POS, portales administrativos, apps móviles y herramientas con IA para negocios reales.'
+    'Ingeniero de sistemas en Girardot, Colombia. Construyo sistemas POS, portales administrativos, apps móviles y herramientas con IA para negocios reales.'
 
 export const metadata: Metadata = {
     metadataBase: new URL(SITE_URL),
-    title: 'Cristian, desarrollador full stack',
+    title: 'Cristhian Campos, desarrollador full stack',
     description,
     keywords: ['Desarrollador full stack', 'Ingeniero de sistemas', 'Colombia', 'Next.js', 'TypeScript', 'POS', 'Kotlin', 'Python'],
     alternates: { canonical: '/' },
     openGraph: {
-        title: 'Cristian, desarrollador full stack',
+        title: 'Cristhian Campos, desarrollador full stack',
         description,
         url: '/',
-        siteName: 'Cristian',
+        siteName: 'Cristhian Campos',
         locale: 'es_CO',
         type: 'website',
     },
@@ -32,14 +32,14 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
     themeColor: [
-        { media: '(prefers-color-scheme: light)', color: '#E6E7E3' },
-        { media: '(prefers-color-scheme: dark)', color: '#1B1D21' },
+        { media: '(prefers-color-scheme: light)', color: '#F7F7FB' },
+        { media: '(prefers-color-scheme: dark)', color: '#0A0A0F' },
     ],
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
     return (
-        <html lang="es" suppressHydrationWarning className={`${archivo.variable} ${martian.variable}`}>
+        <html lang="es" suppressHydrationWarning className={`${archivo.variable} ${mono.variable}`}>
             <body className="font-sans">
                 <ThemeProvider>
                     <LanguageProvider>{children}</LanguageProvider>
