@@ -4,6 +4,8 @@ const token = (name) => `rgb(var(--${name}) / <alpha-value>)`
 module.exports = {
     content: ['./components/**/*.{ts,tsx}', './app/**/*.{ts,tsx}'],
     darkMode: 'class',
+    // Touch screens fire :hover on tap and leave it stuck; only apply hover styles where hover exists.
+    future: { hoverOnlyWhenSupported: true },
     theme: {
         extend: {
             colors: {

@@ -2,11 +2,11 @@
 
 import { motion, useMotionValue, useSpring } from 'motion/react'
 import type { ReactNode, PointerEvent } from 'react'
-import { usePointerFine } from './usePointerFine'
+import { useMotionAllowed } from './usePointerFine'
 
 const SPRING = { stiffness: 200, damping: 15, mass: 0.4 }
 
-/** Pulls its child toward the pointer while hovered; springs back on leave. Inert on touch. */
+/** Pulls its child toward the pointer while hovered; springs back on leave. Inert on touch and under reduced motion. */
 export function Magnetic({
     children,
     strength = 0.25,
@@ -16,7 +16,7 @@ export function Magnetic({
     strength?: number
     className?: string
 }) {
-    const fine = usePointerFine()
+    const fine = useMotionAllowed()
     const x = useSpring(useMotionValue(0), SPRING)
     const y = useSpring(useMotionValue(0), SPRING)
 

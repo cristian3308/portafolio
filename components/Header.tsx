@@ -84,10 +84,7 @@ export default function Header({ hasCv }: { hasCv: boolean }) {
     )
 
     return (
-        <motion.header
-            initial={{ y: -80, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.6, ease: EASE, delay: 0.1 }}
+        <header
             className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-300 ${
                 scrolled || open ? 'border-line/70 bg-bg/75 backdrop-blur-xl' : 'border-transparent'
             }`}
@@ -198,6 +195,6 @@ export default function Header({ hasCv }: { hasCv: boolean }) {
                     </motion.div>
                 )}
             </AnimatePresence>
-        </motion.header>
+        </header>
     )
 }

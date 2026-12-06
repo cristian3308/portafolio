@@ -261,6 +261,11 @@
         flex-wrap: wrap;
         width: auto !important;
     }
+
+    /* The second copy only exists to make the loop seamless */
+    .marquee-track > ul[aria-hidden] {
+        display: none;
+    }
 }
 
 @keyframes fade {

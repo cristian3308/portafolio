@@ -2,13 +2,13 @@
 
 import { motion, useMotionTemplate, useMotionValue, useSpring, useTransform } from 'motion/react'
 import type { ReactNode, PointerEvent } from 'react'
-import { usePointerFine } from './usePointerFine'
+import { useMotionAllowed } from './usePointerFine'
 
 const SPRING = { type: 'spring' as const, stiffness: 180, damping: 18, mass: 0.5 }
 
 /**
  * Tilts in 3D toward the pointer. With `spotlight`, a soft light follows the pointer across the surface.
- * Does nothing on touch devices; reduced motion is handled by MotionConfig (transforms are skipped).
+ * Does nothing on touch devices or when the visitor prefers reduced motion.
  */
 export function Tilt({
     children,
@@ -21,7 +21,7 @@ export function Tilt({
     spotlight?: boolean
     className?: string
 }) {
-    const fine = usePointerFine()
+    const fine = useMotionAllowed()
     const px = useMotionValue(0.5)
     const py = useMotionValue(0.5)
     const rotateX = useSpring(useTransform(py, [0, 1], [max, -max]), SPRING)

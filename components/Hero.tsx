@@ -104,9 +104,9 @@ export default function Hero() {
                                     <dt className="mt-1 text-sm text-muted">{s.label}</dt>
                                     <dd className="heading text-3xl sm:text-4xl">
                                         {typeof s.value === 'number' ? (
-                                            <Counter to={s.value} suffix={s.suffix} />
+                                            <Counter to={s.value} suffix={s.suffix} delay={1.3} />
                                         ) : s.value === '{count}' ? (
-                                            <Counter to={PROJECT_COUNT} />
+                                            <Counter to={PROJECT_COUNT} delay={1.3} />
                                         ) : (
                                             s.value
                                         )}

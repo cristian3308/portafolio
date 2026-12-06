@@ -42,6 +42,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     return (
         <html lang="es" suppressHydrationWarning className={`${archivo.variable} ${mono.variable}`}>
             <body className="font-sans">
+                {/* Without JavaScript, Motion's initial hidden states would never animate in: show everything. */}
+                <noscript>
+                    <style>{`[style*="opacity:0"],[style*="opacity: 0"],[style*="translateY(110%)"]{opacity:1!important;transform:none!important}.printing{animation:none!important}`}</style>
+                </noscript>
                 <ThemeProvider>
                     <LanguageProvider>
                         <MotionProvider>{children}</MotionProvider>

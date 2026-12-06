@@ -1,5 +1,6 @@
 'use client'
 
+import { useReducedMotion } from 'motion/react'
 import { useEffect, useState } from 'react'
 
 const TYPE_MS = 70
@@ -14,8 +15,10 @@ export default function TypedRoles({ roles }: { roles: string[] }) {
     const [index, setIndex] = useState(0)
     const [text, setText] = useState('')
     const [deleting, setDeleting] = useState(false)
+    const reduce = useReducedMotion()
 
     useEffect(() => {
+        if (reduce) return
         const word = roles[index % roles.length]
         let delay = deleting ? DELETE_MS : TYPE_MS
         let next: () => void
@@ -35,13 +38,14 @@ export default function TypedRoles({ roles }: { roles: string[] }) {
 
         const id = window.setTimeout(next, delay)
         return () => window.clearTimeout(id)
-    }, [text, deleting, index, roles])
+    }, [text, deleting, index, roles, reduce])
 
     return (
-        <p className="font-mono text-base text-brand sm:text-lg" aria-label={roles.join(', ')}>
+        <p className="font-mono text-base text-brand sm:text-lg">
+            <span className="sr-only">{roles.join(', ')}</span>
             <span aria-hidden="true">
                 {'> '}
-                {text}
+                {reduce ? roles[0] : text}
                 <span className="caret ml-0.5 inline-block h-[1.1em] w-[2px] translate-y-[0.2em] bg-brand" />
             </span>
         </p>

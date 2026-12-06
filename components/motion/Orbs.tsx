@@ -1,6 +1,6 @@
 'use client'
 
-import { motion, useScroll, useTransform } from 'motion/react'
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 
 const SETS = {
     hero: [
@@ -16,8 +16,9 @@ const SETS = {
 
 /** Blurred light blobs: CSS drifts them, scroll adds a slow parallax. */
 export function Orbs({ variant = 'hero' }: { variant?: keyof typeof SETS }) {
+    const reduce = useReducedMotion()
     const { scrollY } = useScroll()
-    const y = useTransform(scrollY, [0, 1000], [0, variant === 'hero' ? 220 : 60])
+    const y = useTransform(scrollY, [0, 1000], [0, reduce ? 0 : variant === 'hero' ? 220 : 60])
 
     return (
         <motion.div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden" style={{ y }}>

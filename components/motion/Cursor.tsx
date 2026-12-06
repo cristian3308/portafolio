@@ -1,6 +1,6 @@
 'use client'
 
-import { motion, useMotionValue, useSpring } from 'motion/react'
+import { motion, useMotionValue, useReducedMotion, useSpring } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { usePointerFine } from './usePointerFine'
 
@@ -11,23 +11,31 @@ export function Cursor() {
     const fine = usePointerFine()
     const x = useMotionValue(-100)
     const y = useMotionValue(-100)
-    const ringX = useSpring(x, { stiffness: 350, damping: 28, mass: 0.5 })
-    const ringY = useSpring(y, { stiffness: 350, damping: 28, mass: 0.5 })
+    const reduce = useReducedMotion()
+    const springX = useSpring(x, { stiffness: 350, damping: 28, mass: 0.5 })
+    const springY = useSpring(y, { stiffness: 350, damping: 28, mass: 0.5 })
+    // Under reduced motion the ring sits on the pointer instead of trailing it.
+    const ringX = reduce ? x : springX
+    const ringY = reduce ? y : springY
     const [hover, setHover] = useState(false)
     const [visible, setVisible] = useState(false)
 
     useEffect(() => {
         if (!fine) return
         const root = document.documentElement
-        root.classList.add('has-cursor')
 
         const move = (e: PointerEvent) => {
             x.set(e.clientX)
             y.set(e.clientY)
             setVisible(true)
+            // Hide the system cursor only once ours is on screen, so a still mouse never loses its cursor.
+            root.classList.add('has-cursor')
         }
         const over = (e: PointerEvent) => setHover(!!(e.target as Element | null)?.closest?.(INTERACTIVE))
-        const leave = () => setVisible(false)
+        const leave = () => {
+            setVisible(false)
+            root.classList.remove('has-cursor')
+        }
 
         window.addEventListener('pointermove', move, { passive: true })
         document.addEventListener('pointerover', over, { passive: true })
