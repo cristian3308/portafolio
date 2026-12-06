@@ -25,6 +25,7 @@ export interface Dict {
     meta: { switchTo: string; theme: string; menu: string; skip: string }
     nav: { projects: string; experience: string; education: string; about: string; contact: string; cv: string }
     hero: {
+        available: string
         name: string
         title: string[]
         roles: string[]
@@ -93,6 +94,7 @@ const es: Dict = {
         cv: 'Descargar CV',
     },
     hero: {
+        available: 'Disponible para nuevos proyectos',
         name: 'Cristhian Campos',
         title: ['Hago software', 'que los negocios', 'usan todos', 'los días.'],
         roles: ['Desarrollador full stack', 'Ingeniero de sistemas', 'Python e IA', 'Apps móviles con Kotlin'],
@@ -261,6 +263,7 @@ const en: Dict = {
         cv: 'Download CV',
     },
     hero: {
+        available: 'Available for new projects',
         name: 'Cristhian Campos',
         title: ['I build software', 'that businesses', 'use every day.'],
         roles: ['Full stack developer', 'Systems engineer', 'Python and AI', 'Mobile apps with Kotlin'],
