@@ -1,25 +1,28 @@
+import { existsSync } from 'node:fs'
+import path from 'node:path'
 import Header from '../components/Header'
 import Hero from '../components/Hero'
-import About from '../components/About'
 import Projects from '../components/Projects'
-import Blog from '../components/Blog'
+import Experience from '../components/Experience'
+import About from '../components/About'
 import Contact from '../components/Contact'
 import Footer from '../components/Footer'
-import { CustomCursor, ScrollProgress, GridBackground } from '../components/Effects'
+
+// The CV buttons only render once public/cv.pdf exists, so the site never links to a missing file.
+const hasCv = existsSync(path.join(process.cwd(), 'public', 'cv.pdf'))
 
 export default function Home() {
     return (
-        <main className="relative">
-            <CustomCursor />
-            <ScrollProgress />
-            <GridBackground />
-            <Header />
-            <Hero />
-            <About />
-            <Projects />
-            <Blog />
-            <Contact />
+        <>
+            <Header hasCv={hasCv} />
+            <main id="contenido">
+                <Hero />
+                <Projects />
+                <Experience />
+                <About hasCv={hasCv} />
+                <Contact />
+            </main>
             <Footer />
-        </main>
+        </>
     )
 }

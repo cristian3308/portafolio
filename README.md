@@ -1,28 +1,25 @@
-# Portfolio
+# Portafolio de Cristian
 
-This is my personal portfolio website built with Next.js and Tailwind CSS.
+Sitio personal hecho con Next.js 16, React 19 y Tailwind CSS. En español e inglés, con tema claro y oscuro.
 
-## Features
+## Desarrollo
 
-- Responsive design
-- Dark mode toggle
-- Sections: Hero, About, Projects, Blog, Contact
-- Downloadable CV
+```bash
+npm install
+npm run dev     # http://localhost:3000
+npm run build
+npm run lint
+```
 
-## Getting Started
+## Dónde se edita cada cosa
 
-1. Install dependencies: `npm install`
-2. Run development server: `npm run dev`
-3. Open [http://localhost:3000](http://localhost:3000)
+| Qué | Archivo |
+| --- | --- |
+| Textos en español e inglés | `lib/translations.ts` |
+| Proyectos, enlaces y stack | `lib/projects.ts` |
+| URL pública del sitio (SEO) | `lib/site.ts` |
+| Colores y animaciones | `app/globals.css` |
 
-## Deploy to Vercel
+## CV
 
-1. Push to GitHub
-2. Connect to Vercel
-3. Deploy
-
-## Technologies
-
-- Next.js
-- TypeScript
-- Tailwind CSS
+Coloca el archivo en `public/cv.pdf`. Los botones de descarga aparecen solos cuando el archivo existe.

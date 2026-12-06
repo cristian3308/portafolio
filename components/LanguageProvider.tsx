@@ -1,36 +1,53 @@
 'use client'
 
-import { createContext, useContext, useState, useCallback, type ReactNode } from 'react'
-import { translations, type Locale } from '../lib/translations'
+import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react'
+import { translations, type Dict, type Locale } from '../lib/translations'
 
-type Translations = (typeof translations)[Locale]
+const STORAGE_KEY = 'locale'
 
 interface LanguageContextType {
-  locale: Locale
-  t: Translations
-  toggleLocale: () => void
+    locale: Locale
+    t: Dict
+    toggleLocale: () => void
 }
 
 const LanguageContext = createContext<LanguageContextType>({
-  locale: 'es',
-  t: translations.es as Translations,
-  toggleLocale: () => {},
+    locale: 'es',
+    t: translations.es,
+    toggleLocale: () => {},
 })
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocale] = useState<Locale>('es')
+    const [locale, setLocale] = useState<Locale>('es')
 
-  const toggleLocale = useCallback(() => {
-    setLocale((prev) => (prev === 'es' ? 'en' : 'es'))
-  }, [])
+    // Restore the visitor's choice; fall back to the browser language on a first visit.
+    useEffect(() => {
+        const stored = window.localStorage.getItem(STORAGE_KEY)
+        const initial: Locale =
+            stored === 'en' || stored === 'es' ? stored : navigator.language.toLowerCase().startsWith('es') ? 'es' : 'en'
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- reading browser-only state after hydration
+        setLocale(initial)
+    }, [])
 
-  return (
-    <LanguageContext.Provider value={{ locale, t: translations[locale], toggleLocale }}>
-      {children}
-    </LanguageContext.Provider>
-  )
+    useEffect(() => {
+        document.documentElement.lang = locale
+    }, [locale])
+
+    const toggleLocale = useCallback(() => {
+        setLocale((prev) => {
+            const next = prev === 'es' ? 'en' : 'es'
+            window.localStorage.setItem(STORAGE_KEY, next)
+            return next
+        })
+    }, [])
+
+    return (
+        <LanguageContext.Provider value={{ locale, t: translations[locale], toggleLocale }}>
+            {children}
+        </LanguageContext.Provider>
+    )
 }
 
 export function useLanguage() {
-  return useContext(LanguageContext)
+    return useContext(LanguageContext)
 }
